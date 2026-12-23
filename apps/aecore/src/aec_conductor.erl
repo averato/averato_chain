@@ -1421,6 +1421,17 @@ hc_create_block_fun(TopHash) ->
     end.
 
 hc_next_producer(TopHash) ->
+    %% Averato: a validator cut off from most of the others produces nothing,
+    %% neither blocks nor holes, until they answer again (aec_hc_quorum).
+    case aec_hc_quorum:can_produce() of
+        true ->
+            hc_next_producer_(TopHash);
+        false ->
+            maybe_sleep(1000),
+            {{error, {no_action, too_few_live_peers}}, TopHash}
+    end.
+
+hc_next_producer_(TopHash) ->
     case aec_consensus_hc:next_producer() of
         {wait, Reason, WaitT} ->
             lager:debug("Producer should wait (~p) for ~p ms", [Reason, WaitT]),
@@ -1430,7 +1441,7 @@ hc_next_producer(TopHash) ->
             %% We are the leader, but need 1+ hole blocks before we can produce
             lager:debug("Is producer, and chain is currently too short: missing=~p wait ~p ms", [Holes, WaitT]),
             maybe_sleep(WaitT),
-            hc_next_producer(aec_chain:top_block_hash());
+            hc_next_producer_(aec_chain:top_block_hash());
         {ok, {leader_hole, Leader, Holes}, _} ->
             %% Create one hole and it will need to be sealed by an asynchronous worker
             lager:debug("Is producer, and chain is currently too short: missing=~p", [Holes]),

@@ -828,11 +828,23 @@ do_start_sync1(PeerId, RemoteHash) ->
                     do_work_on_sync_task(PeerId, Task);
                 {error, Reason} ->
                     epoch_sync:info("Could not identify chain, aborting sync with ~p (~p)",
-                                    [ppp(PeerId), Reason])
+                                    [ppp(PeerId), Reason]),
+                    %% Averato: the peer's chain may have moved while we
+                    %% searched (3 s blocks, competing forks after a
+                    %% partition). Ping it again soon: its answer carries its
+                    %% current top and starts a fresh sync from there,
+                    %% instead of waiting for the next regular ping.
+                    retry_sync_soon(PeerId)
             end;
         {error, Reason} ->
             epoch_sync:debug("fetching top block (~p) failed: ~p", [ppp(PeerId), Reason])
     end.
+
+-define(SYNC_RETRY_DELAY, 2000).
+
+retry_sync_soon(PeerId) ->
+    {ok, _} = timer:apply_after(?SYNC_RETRY_DELAY, ?MODULE, schedule_ping, [PeerId]),
+    ok.
 
 init_chain(PeerId, Header) ->
     init_chain(make_ref(), [PeerId], Header).
