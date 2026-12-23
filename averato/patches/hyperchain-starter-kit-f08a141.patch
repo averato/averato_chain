@@ -1,0 +1,33 @@
+# Averato's two changes to aeternity/hyperchain-starter-kit (ISC), on its commit f08a141, used to make Averato Chain's genesis.
+# Apply in a clone at f08a141:  git apply <this file>
+#   1. the compiler comes from AVER_COMPILER_URL (our own aesophia_http, so nothing leaves the network);
+#   2. a file:// contract-sources prefix reads the contracts from a local checkout of our æternity fork.
+diff --git a/src/lib/compiler.ts b/src/lib/compiler.ts
+index 03b8b36..2f8370c 100644
+--- a/src/lib/compiler.ts
++++ b/src/lib/compiler.ts
+@@ -1,7 +1,8 @@
+ import { definitions, paths } from "./compilerApi";
+ import axios, { AxiosResponse } from "axios";
+ 
+-export const COMPILER_URL = "https://v8.compiler.aepps.com";
++// Averato: our own compiler (aesophia_http), so nothing leaves the network.
++export const COMPILER_URL = process.env.AVER_COMPILER_URL ?? "https://v8.compiler.aepps.com";
+ 
+ export async function getACI(source: string): Promise<definitions["ACI"]> {
+   const resp = await axios
+diff --git a/src/lib/contracts.ts b/src/lib/contracts.ts
+index 499bde7..cefe5e5 100644
+--- a/src/lib/contracts.ts
++++ b/src/lib/contracts.ts
+@@ -84,7 +84,10 @@ export const ContractsFile = z.object({
+ });
+ export type ContractsFile = z.infer<typeof ContractsFile>;
+ 
++// Averato: a file:// prefix reads the contracts from a local checkout (our
++// æternity fork) instead of downloading them.
+ export const getContractSource = async (url: string) => {
++  if (url.startsWith("file://")) return fs.readFileSync(new URL(url), "utf8");
+   const response = await axios.get(url);
+   return response.data;
+ };
