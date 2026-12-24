@@ -1,5 +1,5 @@
 %%%=============================================================================
-%%% @copyright 2026, Averato
+%%% @copyright 2026, Averato. Licensed under the ISC licence of the æternity node (see LICENSE).
 %%% @doc
 %%% Averato: should this Hyperchain validator produce now?
 %%%

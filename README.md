@@ -1,3 +1,10 @@
+> **This is Averato Chain**, Averato's version of the æternity node: it is based on
+> [aeternity/aeternity](https://github.com/aeternity/aeternity) at release **v7.3.0**, with one change by Averato
+> (Hyperchain validators heal after a network partition) and Averato's tools in [`averato/`](averato/README.md).
+> The æternity node's licence is unchanged: **ISC**, Copyright (c) 2017 aeternity developers ([LICENSE](LICENSE)).
+> Averato's change to the node is under the same ISC licence; Averato's tools in `averato/` are Apache-2.0.
+> Everything below is æternity's own README. Averato is not affiliated with or endorsed by the æternity developers.
+
 # Aeternity node
 
 [![CircleCI][circleci badge]][circleci]

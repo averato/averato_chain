@@ -1,8 +1,8 @@
 # averato_chain
 
 **Averato Chain** is an æternity hyperchain: its validators take their ordering from a parent chain, **Averato
-Clock**. This repository holds our tools to configure and run the nodes. The node software itself is our fork of the
-æternity node (github.com/averato, forked from github.com/aeternity/aeternity), with our one change: validators heal
+Clock**. This repository holds our tools to configure and run the nodes. The node software in this repository is **based on the
+æternity node** (github.com/aeternity/aeternity, release v7.3.0), with our one change: validators heal
 after a network partition.
 
 | Path | What |
@@ -16,5 +16,7 @@ after a network partition.
 Settings come from the environment: `AVER_HOME` (the nodes' folder), `AVER_IMAGE` (the node image), `AVER_HOSTS` or
 `AVER_NODES` when the nodes run on separate machines.
 
-Licence: our tools are Apache-2.0 (LICENSE, NOTICE). æternity's own files keep their ISC licence. Security:
+Licence: the æternity node and our change to it are ISC (the LICENSE at the root, unchanged); our tools in `averato/`
+are Apache-2.0 (`averato/LICENSE`); see `averato/NOTICE`. Averato is not affiliated with or endorsed by the æternity
+developers. Security:
 SECURITY.md. Contributing: CONTRIBUTING.md. Contact: contact@averato.com.

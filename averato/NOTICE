@@ -12,4 +12,12 @@ them (section 6): a fork must use its own name.
 
 Third-party software and data used by this product, and their licences, are listed in THIRD_PARTY_LICENSES.md.
 
-Averato Chain is a fork of the æternity node (github.com/aeternity/aeternity, ISC licence, Copyright (c) aeternity developers). æternity's own files keep their ISC licence; our changes and tools are Apache-2.0.
+Averato Chain is based on the æternity node (github.com/aeternity/aeternity, release v7.3.0; ISC licence,
+Copyright (c) 2017 aeternity developers; its LICENSE is at the root of this repository, unchanged).
+- æternity's files keep their ISC licence.
+- Averato's change to the node (apps/aecore/src/aec_hc_quorum.erl, new; small changes in aec_conductor.erl,
+  aec_sync.erl and aeternity_config_schema.json) is licensed under the same ISC licence, Copyright (c) 2026 Averato.
+- Averato's tools and documents in averato/ are licensed under the Apache License 2.0 (averato/LICENSE).
+- averato/patches/hyperchain-starter-kit-f08a141.patch changes æternity's Hyperchain starter kit
+  (github.com/aeternity/hyperchain-starter-kit, ISC licence); the patch is under the same ISC licence.
+Averato is not affiliated with or endorsed by the æternity developers.
