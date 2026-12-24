@@ -1,0 +1,11 @@
+{
+  "name": "averato-chain-tools",
+  "private": true,
+  "type": "module",
+  "description": "Averato Chain: bootstrap of the system accounts, the admin multisig and AverToken",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@aeternity/aepp-sdk": "15.0.1",
+    "js-yaml": "4.1.0"
+  }
+}

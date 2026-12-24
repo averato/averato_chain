@@ -1,0 +1,18 @@
+{application, aeprimop,
+ [{description, "Primops for aeternity chain objects"},
+  {vsn, {cmd, "cat ../../VERSION"}},
+  {registered, []},
+  {applications,
+   [kernel,
+    stdlib,
+    aeserialization,
+    aecontract,
+    aens,
+    aeoracle
+   ]},
+  {env,[]},
+  {modules, []},
+
+  {licenses, []},
+  {links, []}
+ ]}.

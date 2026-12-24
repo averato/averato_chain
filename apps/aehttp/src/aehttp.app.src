@@ -1,0 +1,27 @@
+{application, aehttp,
+ [{description, "API"},
+  {vsn, {cmd, "cat ../../VERSION"}},
+  {registered, []},
+  {mod, { aehttp_app, []}},
+  {applications,
+   [kernel,
+    stdlib,
+    ssl,
+    inets,
+    cowboy,
+    jsx,
+    lager,
+    jesse,
+    aecore,
+    aeapi,
+    aechannel,
+    gproc,
+    kache
+   ]},
+  {env,[]},
+  {modules, []},
+
+  {maintainers, []},
+  {licenses, []},
+  {links, []}
+ ]}.

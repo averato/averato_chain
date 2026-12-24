@@ -1,0 +1,3 @@
+
+contract Identity =
+  payable entrypoint main_ (x:int) = x
