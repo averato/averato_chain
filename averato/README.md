@@ -5,6 +5,14 @@ Clock**. This repository holds our tools to configure and run the nodes. The nod
 æternity node** (github.com/aeternity/aeternity, release v7.3.0), with our one change: validators heal
 after a network partition.
 
+## Why Averato runs its own æternity-based chain
+
+Averato runs its own æternity hyperchain so that payments cost people nothing. The chain's coin is used only for the
+validators' stake and network fees and is never held by people or businesses. An Averato fee-sponsor account pays
+every network fee, and the Averato contracts take no fee, so a payment arrives in full. This needs no change to
+æternity's code. Averato's one change to the node keeps a small, three-validator chain healthy after a network
+partition.
+
 | Path | What |
 |---|---|
 | `averato/make_configs.py` | writes each node's configuration: three validators and three clock nodes; a validator needs most clock nodes (2 of 3) to agree on a parent block |

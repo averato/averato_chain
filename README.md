@@ -3,6 +3,9 @@
 > (Hyperchain validators heal after a network partition) and Averato's tools in [`averato/`](averato/README.md).
 > The æternity node's licence is unchanged: **ISC**, Copyright (c) 2017 aeternity developers ([LICENSE](LICENSE)).
 > Averato's change to the node is under the same ISC licence; Averato's tools in `averato/` are Apache-2.0.
+> **Why its own chain:** so that payments cost people nothing. The chain's coin is used only for the validators' stake
+> and network fees and is never held by people or businesses; an Averato fee-sponsor account pays every network fee,
+> and the Averato contracts take no fee, so a payment arrives in full. This needs no change to æternity's code.
 > Everything below is æternity's own README. Averato is not affiliated with or endorsed by the æternity developers.
 
 # Aeternity node
